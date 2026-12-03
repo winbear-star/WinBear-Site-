@@ -5,10 +5,11 @@ A static website made of separate pages. No build step: open `index.html` to vie
 ## Files
 
 ```
-index.html  about.html  services.html  industries.html
-projects.html  how-it-works.html  contact.html  404.html     the pages
+index.html  about.html  services.html  industries.html  projects.html
+how-it-works.html  contact.html  privacy.html  terms.html  404.html     the pages
 styles.css              all styling (colour variables at the top)
-main.js                 menu, scroll reveal, smooth scrolling, contact form
+main.js                 menu, scroll reveal, smooth scrolling, hero globe, date picker, contact form
+earth-map-data.js       fallback copy of the globe map (only used when a page is opened from disk)
 robots.txt  sitemap.xml search engine files
 favicon.png             browser tab icon (light rounded badge, 256 × 256)
 apple-touch-icon.png    iPhone/iPad home-screen icon (180 × 180)
@@ -31,7 +32,8 @@ Photos use `object-fit: cover`, so a different shape is cropped, never stretched
 
 | File name (in `images/`) | Where it appears | Recommended size | Notes |
 |---|---|---|---|
-| `hero-logistics.webp` | Home: full-width hero background (set in styles.css) | 2400 × 1350 (16:9) | Keep the left ~40% calm and dark for the text. Under 300 KB. |
+| `hero-logistics.webp` | Home hero: still image shown only if the animated globe cannot run (reduced motion, no WebGL, slow load) | 2400 × 1350 (16:9) | Keep the left ~40% calm and dark for the text. Under 300 KB. |
+| `earth-map.webp` | Home hero: world map wrapped around the spinning globe | 3072 × 1536 (2:1) | Equirectangular world map, WebP. See Hero animation below. |
 | `home-intro-showroom.webp` | Home: International Procurement, Made Simpler | 1600 × 1200 (4:3) | WebP |
 | `home-project-spotlight.webp` | Home: Project Spotlight | Maldives | 1600 × 1200 (4:3) | WebP |
 | `about-team.webp` | About Us: More Than Just Sourcing Products | 1600 × 1200 (4:3) | WebP |
@@ -53,19 +55,27 @@ Photos use `object-fit: cover`, so a different shape is cropped, never stretched
 | `project-gallery-deck.webp` | Projects: gallery, third photo | 1600 × 1000 (16:10) | WebP |
 | `winbear-logo.webp` | Header and footer logo | about 1000 px wide, transparent | Keep the same proportions. |
 | `express-global-logo.webp` | Home: Procurement Meets Logistics card | about 900 px wide, transparent | WebP |
-| `og-share.jpg` | Link preview image for social sharing (Open Graph) | 1200 × 630 | JPG. Replace with a branded version if you like. |
+| `og-card.jpg` | Link preview image for social sharing (Open Graph) | 1200 × 630 | JPG. Replace with a branded version if you like. |
 
 `images/express-global-logomark.png` is the round EGL badge, kept for future use and not currently shown.
+
+## Hero animation
+
+On every visit or refresh the home page globe drops in from the top, then keeps spinning (one full turn about every 70 seconds) while the hero is on screen, so a visitor who stays sees every region. It pauses when scrolled out of view or when the tab is hidden. Visitors who prefer reduced motion, or whose browser cannot run WebGL, see the still `hero-logistics.webp` instead.
+
+- The globe is drawn by `main.js` using the world map `images/earth-map.webp`. To change its look, replace that file with another 2:1 equirectangular world map (3072 × 1536 recommended, WebP).
+- Speed, tilt and start position are the constants `SPEED`, `TILT` and `ROT0` in the `initGlobe` function of `main.js`. The drop-in length is `DROP` (milliseconds).
+- Browsers block image textures when a page is opened directly from disk, so in that case `main.js` loads `earth-map-data.js` instead (a copy of the same map). On a web host this file is not used. If you replace `earth-map.webp` and test from disk, the old map will still show until the copy is regenerated. Hosted sites are not affected.
 
 ## Before going live (SEO checklist)
 
 **Needs your final details**
 1. **Domain:** every page, `robots.txt` and `sitemap.xml` use the placeholder `https://YOUR-DOMAIN.com`. Find and replace it with your live address (for example `https://www.winbear.lk`) across all files. It appears in canonical links, Open Graph tags, structured data, the sitemap and robots.txt.
-2. **Contact details:** none are shown or included in the structured data yet. When verified, add the email, phone and address to the footer and contact page, and add `telephone`, `email` and a full `address` to the JSON-LD in `index.html`.
+2. **Contact details:** the phone number (+94 77 797 5062) and Colombo, Sri Lanka are in the footer, contact page and structured data. Still needed: a contact email and the full registered address. Add them to the footer, contact page and the JSON-LD in `index.html` (`email`, full `address`).
 3. **LinkedIn / social profiles:** add the verified URLs as `"sameAs": [...]` in the `index.html` JSON-LD, and as footer links.
-4. **Privacy Policy and Terms:** write and add these pages, then link and list them in `sitemap.xml`.
+4. **Privacy Policy and Terms of Use:** `privacy.html` and `terms.html` are written for this business, with highlighted `[PLACEHOLDER]` markers (company legal name, registration number, registered address, contact email, effective date, governing law, retention period, form and analytics providers). Fill them in and have a lawyer review both pages before launch.
 5. **Contact form:** set `FORM_ENDPOINT` at the top of `main.js`.
-6. **Social preview image:** `images/og-share.jpg` is a crop of the hero image. Replace it with a branded 1200 × 630 image if you prefer.
+6. **Social preview image:** `images/og-card.jpg` is a crop of the hero image. Replace it with a branded 1200 × 630 image if you prefer.
 
 **Already done**
 - Unique title and meta description on every page, with a single `<h1>` and a clean `<h2>`/`<h3>` structure.
