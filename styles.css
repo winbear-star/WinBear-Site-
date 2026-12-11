@@ -253,3 +253,31 @@ input,select,textarea,button,a,summary,label{-webkit-tap-highlight-color:transpa
 input:focus,select:focus,textarea:focus{outline:1px solid var(--gold);outline-offset:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.16)}
 input:focus:not(:focus-visible),select:focus:not(:focus-visible),textarea:focus:not(:focus-visible){outline:1px solid var(--gold)}
 a:focus-visible,summary:focus-visible,.dp-btn:focus-visible,.dp-d:focus-visible,.dp-nav:focus-visible,.dp-f button:focus-visible,#mb:focus-visible{outline:1.5px solid var(--gold);outline-offset:2px}
+
+/* ===== One continuous navy canvas: header to footer (no per-section colour blocks) ===== */
+:root:root:root{--bg:#142133;--sf:rgba(255,255,255,.05);--tx:#e8edf3;--ln:rgba(255,255,255,.12);--mut:#a9b8c8;--fbg:rgba(255,255,255,.06);--fbd:rgba(255,255,255,.22);--ftx:#f1f5f9;color-scheme:dark}
+:root:root .er{color:#ff9b8f}input[type=date]{color-scheme:dark}
+html{background:#142133}
+body{background-color:#142133;background-image:radial-gradient(ellipse 85% 760px at 74% -120px,rgba(16,78,168,.55),rgba(16,78,168,0) 72%),linear-gradient(180deg,#0a182b 0,#142133 900px);background-repeat:no-repeat}
+.alt,.band,.ob{background:transparent;color:var(--tx)}
+.sec+.sec{border-top:1px solid var(--ln)}
+.alt .card,.card{background:var(--sf);border-color:var(--ln)}
+.hero,.hero.pg,html.js .hero.hm:not(.static){background:none}
+.hero.hm.static{background:#0a182b url("images/hero-logistics.webp") right center/cover no-repeat}
+.band .mut,.mut{color:var(--mut)}
+footer{background:#F5F7FA;color:#33414f;border-top:1px solid #e3e7ec}
+footer p{color:#33414f}footer a{color:inherit}footer a:hover,footer .flg a:hover{color:#244A70}
+footer h4,footer .fh{color:#10243A}
+footer .fc{border-top:1px solid #e3e7ec;color:#6b7785}footer .flg a{color:#6b7785}
+.fla{background:none;padding:0;border-radius:0}
+.sec.legal{background:transparent;color:var(--tx)}.legal h2{color:#fff}.legal p,.legal li{color:#cbd6e2}.legal a{color:#e0c48a}
+.skip{background:#fff;color:#142133}
+.ph{border:1px solid var(--ln)}
+.split{background:var(--ln);border:1px solid var(--ln);border-radius:10px;gap:1px}.split>div{background:#17283d}.split h3{color:var(--gold)}
+[style*="text-align:center"] p{margin-left:auto;margin-right:auto}
+.eb{color:var(--gold)}
+/* mobile: hide the scrollbar completely (scrolling stays native and smooth) */
+@media (max-width:768px),(hover:none) and (pointer:coarse){
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0;background:transparent}
+}

@@ -69,13 +69,11 @@ On every visit or refresh the home page globe drops in from the top, then keeps 
 
 ## Before going live (SEO checklist)
 
-**Needs your final details**
-1. **Domain:** every page, `robots.txt` and `sitemap.xml` use the placeholder `https://YOUR-DOMAIN.com`. Find and replace it with your live address (for example `https://www.winbear.lk`) across all files. It appears in canonical links, Open Graph tags, structured data, the sitemap and robots.txt.
-2. **Contact details:** the phone number (+94 77 797 5062) and Colombo, Sri Lanka are in the footer, contact page and structured data. Still needed: a contact email and the full registered address. Add them to the footer, contact page and the JSON-LD in `index.html` (`email`, full `address`).
-3. **LinkedIn / social profiles:** add the verified URLs as `"sameAs": [...]` in the `index.html` JSON-LD, and as footer links.
-4. **Privacy Policy and Terms of Use:** `privacy.html` and `terms.html` are written for this business, with highlighted `[PLACEHOLDER]` markers (company legal name, registration number, registered address, contact email, effective date, governing law, retention period, form and analytics providers). Fill them in and have a lawyer review both pages before launch.
-5. **Contact form:** set `FORM_ENDPOINT` at the top of `main.js`.
-6. **Social preview image:** `images/og-card.jpg` is a crop of the hero image. Replace it with a branded 1200 × 630 image if you prefer.
+**Still needs your input**
+1. **Contact form (launch blocker):** set `FORM_ENDPOINT` at the top of `main.js` to your form service URL (for example a Formspree, Web3Forms or Cloudflare Worker endpoint). Until it is set, the form validates but sends nothing and tells the visitor so.
+2. **Contact details:** the phone number (+94 77 797 5062) and Colombo, Sri Lanka are in the footer, contact page and structured data. A contact email and full address are optional extras for the footer, contact page and the JSON-LD in `index.html`.
+3. **LinkedIn / social profiles:** add verified URLs as `"sameAs": [...]` in the `index.html` JSON-LD, and as footer links.
+4. **Legal review:** `privacy.html` and `terms.html` are complete, but have a lawyer review them. They assume no analytics, form handling by a third-party service, and about three years of enquiry retention. Change the wording if any of that differs.
 
 **Already done**
 - Unique title and meta description on every page, with a single `<h1>` and a clean `<h2>`/`<h3>` structure.
@@ -84,6 +82,8 @@ On every visit or refresh the home page globe drops in from the top, then keeps 
 - Semantic layout (`header`, `nav`, `main`, `section`, `footer`), a skip link, and descriptive alt text, width and height on every image.
 - Real page links (`services.html` and so on) instead of `#` links, so each page can be indexed and shared.
 
+**Domain:** all canonical, Open Graph, Twitter, JSON-LD, `sitemap.xml` and `robots.txt` URLs use `https://winbear.lk` (the `www` host should 301 to it at Cloudflare).
+
 **After launch:** submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ## Clean URLs
@@ -91,7 +91,3 @@ On every visit or refresh the home page globe drops in from the top, then keeps 
 Links use `services.html` style names so the site also works when opened from your computer. Many hosts (Netlify, Vercel, Cloudflare Pages, GitHub Pages) also serve the page at `/services` automatically. If you configure your host to remove `.html` from addresses, replace `.html` in the canonical, Open Graph and sitemap URLs to match, and keep a 301 redirect from the old address.
 
 `404.html` uses addresses starting with `/`, so it displays correctly only when placed at the root of the site, which is where hosts expect it.
-
-## About the Claude preview link
-
-The preview shared in chat is a single generated file with all these pages packed inside it, because Claude previews cannot load separate files. Changes to this folder do not appear in that preview. Ask Claude to regenerate it after a change.
